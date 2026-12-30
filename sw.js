@@ -1,6 +1,6 @@
 // Offline app shell. Relative URLs allow GitHub Pages project paths.
 const PREFIX='great-expedition-'+self.registration.scope+'-';
-const CACHE=PREFIX+'v04-ed38f80f42e18b95';
+const CACHE=PREFIX+'v043-tech-layout';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))));
