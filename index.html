@@ -98,7 +98,20 @@ summary{cursor:pointer;padding:9px 0;color:#f0bb8f;font-weight:600}
 .tech .tech-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}.tech .tech-actions button{width:100%;min-width:0}.tech .tech-actions button[data-action="toggle"]{grid-column:1 / -1}
 .corporation-brief{grid-column:1 / -1;border-left:4px solid var(--accent);background:linear-gradient(110deg,#35271f,var(--panel) 70%)}.corporation-brief h2{margin:4px 0 12px}.corporation-params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.corporation-params>div{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:12px;min-width:0}.corporation-params strong{font-size:clamp(21px,4vw,27px);line-height:1.3;display:block;margin:4px 0;font-variant-numeric:tabular-nums}.corporation-params small{display:block}.corporation-brief>p{margin-bottom:0}
 .setup-resources th{text-align:left;font-weight:500}.setup-resources td:nth-child(2),.setup-resources td:nth-child(3){font-variant-numeric:tabular-nums}.setup-resources td strong{font-size:18px}.setup-tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:12px 0}.setup-tech .effect{margin:0}.corporation-params{margin-top:12px}.corporation-brief h3{margin-top:14px}
-</style></head><body><main><header><div><div class="eyebrow">Great Expedition · Companion</div><h1>01 · Pierwszy krok</h1><div class="muted">Korporacja dla początkujących · Tharsis · 2315</div></div><div><span class="chip" id="app-version-chip">PWA 0.4.9 · MISJA 01</span><p id="save-status" class="muted" style="font-size:12px;text-align:right">Zapis lokalny</p></div></header><div class="pwa-info"><small id="pwa-status" role="status">Sprawdzanie gotowości offline…</small><button id="pwa-install" hidden> Zainstaluj aplikację</button></div><div id="stats" class="stats"></div><nav id="nav" class="nav"></nav><section id="content"></section><footer><details id="tools"><summary>Zapisy i historia prób</summary><section id="attempts"></section><div>Źródło: dane projektu v0.6.0 (10 gałęzi, 50 poziomów, 30 wydarzeń) + najnowsze ustalenia misji 01. Efekty na fizycznej planszy rozliczaj ręcznie.</div><div class="actions"><button data-action="export">Eksport zapisu JSON</button><button data-action="import">Import zapisu</button><input id="file" type="file" accept="application/json,.json" hidden><button class="danger" data-action="reset">Nowa próba / reset</button></div><div>Przeglądarka może usunąć zapis lokalny. Eksportuj kopię po rozgrywce.</div></details><details id="updates"><summary>Wersja i aktualizacje</summary><div>Companion <span id="app-version-footer">0.4.9</span> · zasady 0.6.0 · wariant misji 01 z PWA 0.3</div><div id="version-status" role="status">Sprawdzanie…</div><button id="check-update">Sprawdź aktualizacje</button></details></footer></main><div id="toast" role="status"></div><script>
+.event>small:first-of-type{display:block;margin-bottom:8px}
+.card-tag{display:inline-flex;align-items:center;gap:.24em;white-space:nowrap;vertical-align:bottom;color:#f1e4c9;font-weight:600}
+.card-tag svg,.card-tag img{width:1.55em;height:1.55em;flex:none}
+.card-tag img{border-radius:50%}
+.mission-slot{margin-top:10px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.mission-slot summary{color:#efbd92;font-weight:600;overflow-wrap:anywhere}
+.pending-goals{border-left:3px solid #53697c;padding-left:12px;margin:12px 0;color:var(--muted)}
+#library{max-width:900px;margin:auto}
+.saves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin:18px 0}
+#library .panel h2,#library .panel h3{margin-top:12px}
+#library .actions button,.campaign-nav button{flex:1 1 9em;overflow-wrap:normal}
+.campaign-nav{margin:0 0 12px}
+#library button{min-height:44px}
+</style></head><body><main><header><div><div class="eyebrow">Great Expedition · Companion</div><h1>01 · Pierwszy krok</h1><div class="muted">Korporacja dla początkujących · Tharsis · 2315</div></div><div><span class="chip" id="app-version-chip">PWA 0.5.0 · MISJA 01</span><p id="save-status" class="muted" style="font-size:12px;text-align:right">Zapis lokalny</p></div></header><div class="pwa-info"><small id="pwa-status" role="status">Sprawdzanie gotowości offline…</small><button id="pwa-install" hidden> Zainstaluj aplikację</button></div><section id="library" hidden></section><div id="campaign-nav" class="actions campaign-nav"><button data-action="campaigns">Moje kampanie</button><button data-action="current">Szczegóły kampanii</button></div><div id="workspace"><div id="stats" class="stats"></div><nav id="nav" class="nav"></nav><section id="content"></section><footer><details id="tools"><summary>Zapisy i historia prób</summary><section id="attempts"></section><div>Źródło: dane projektu v0.6.0 (10 gałęzi, 50 poziomów, 30 wydarzeń) + najnowsze ustalenia misji 01. Efekty na fizycznej planszy rozliczaj ręcznie.</div><div class="actions"><button data-action="export">Eksport zapisu JSON</button><button data-action="import">Import zapisu</button><input id="file" type="file" accept="application/json,.json" hidden><button id="restart" class="danger" data-action="reset">Przerwij próbę i wróć do przygotowania</button></div><div>Przeglądarka może usunąć zapis lokalny. Eksportuj kopię po rozgrywce.</div></details></footer></div><footer><details id="updates"><summary>Wersja i aktualizacje</summary><div>Companion <span id="app-version-footer">0.5.0</span> · zasady 0.6.0 · wariant misji 01 z PWA 0.3</div><div id="version-status" role="status">Sprawdzanie…</div><button id="check-update">Sprawdź aktualizacje</button></details></footer></main><div id="toast" role="status"></div><script>
 const DATA={"technologies": [{"id": "BIO", "name": "Biotechnologia", "levels": [{"level": 1, "cost": 1, "name": "Bank nasion", "effect": "+4 rośliny", "status": "USTALONE DO TESTÓW"}, {"level": 2, "cost": 2, "name": "Szklarnie hydroponiczne", "effect": "+8 roślin", "status": "USTALONE DO TESTÓW"}, {"level": 3, "cost": 3, "name": "Inżynieria genetyczna", "effect": "+4 rośliny i +1 produkcji roślin", "status": "USTALONE DO TESTÓW"}, {"level": 4, "cost": 5, "name": "Rolnictwo planetarne", "effect": "+8 roślin i +1 produkcji roślin", "status": "USTALONE DO TESTÓW"}, {"level": 5, "cost": 8, "name": "Samowystarczalna biosfera", "effect": "+8 roślin i +2 produkcji roślin", "status": "USTALONE DO TESTÓW"}], "status": "USTALONE DO TESTÓW"}, {"id": "MET", "name": "Metalurgia", "levels": [{"level": 1, "cost": 1, "name": "Górnictwo odkrywkowe", "effect": "+5 stali", "status": "USTALONE DO TESTÓW"}, {"level": 2, "cost": 2, "name": "Huty marsjańskie", "effect": "+10 stali", "status": "USTALONE DO TESTÓW"}, {"level": 3, "cost": 3, "name": "Zautomatyzowane kopalnie", "effect": "+4 stali i +1 produkcji stali", "status": "USTALONE DO TESTÓW"}, {"level": 4, "cost": 5, "name": "Kompleksy przemysłowe", "effect": "+8 stali i +1 produkcji stali", "status": "USTALONE DO TESTÓW"}, {"level": 5, "cost": 8, "name": "Megaprzemysł planetarny", "effect": "+8 stali i +2 produkcji stali", "status": "USTALONE DO TESTÓW"}], "status": "USTALONE DO TESTÓW"}, {"id": "SPA", "name": "Technologia kosmiczna", "levels": [{"level": 1, "cost": 1, "name": "Orbitalne magazyny", "effect": "+3 tytanu", "status": "USTALONE DO TESTÓW"}, {"level": 2, "cost": 2, "name": "Górnictwo asteroid", "effect": "+7 tytanu", "status": "USTALONE DO TESTÓW"}, {"level": 3, "cost": 3, "name": "Autonomiczne stocznie orbitalne", "effect": "+2 tytanu i +1 produkcji tytanu", "status": "USTALONE DO TESTÓW"}, {"level": 4, "cost": 5, "name": "Międzyplanetarna sieć transportowa", "effect": "+5 tytanu i +1 produkcji tytanu", "status": "USTALONE DO TESTÓW"}, {"level": 5, "cost": 8, "name": "Przemysł Układu Słonecznego", "effect": "+5 tytanu i +2 produkcji tytanu", "status": "USTALONE DO TESTÓW"}], "status": "USTALONE DO TESTÓW"}, {"id": "ENE", "name": "Energetyka", "levels": [{"level": 1, "cost": 1, "name": "Elektrownie modułowe", "effect": "+1 produkcji energii", "status": "USTALONE DO TESTÓW"}, {"level": 2, "cost": 2, "name": "Sieć akumulatorów", "effect": "+6 energii i +1 produkcji energii", "status": "USTALONE DO TESTÓW"}, {"level": 3, "cost": 3, "name": "Elektrownie geotermalne", "effect": "+2 produkcji energii", "status": "USTALONE DO TESTÓW"}, {"level": 4, "cost": 5, "name": "Zintegrowana sieć energetyczna", "effect": "+6 energii i +2 produkcji energii", "status": "USTALONE DO TESTÓW"}, {"level": 5, "cost": 8, "name": "Planetarna infrastruktura energetyczna", "effect": "+6 energii i +3 produkcji energii", "status": "USTALONE DO TESTÓW"}], "status": "USTALONE DO TESTÓW"}, {"id": "THE", "name": "Termodynamika", "levels": [{"level": 1, "cost": 1, "name": "Magazyny termiczne", "effect": "+8 ciepła", "status": "USTALONE DO TESTÓW"}, {"level": 2, "cost": 2, "name": "Kolektory słoneczne", "effect": "+16 ciepła", "status": "USTALONE DO TESTÓW"}, {"level": 3, "cost": 3, "name": "Odwierty geotermalne", "effect": "+8 ciepła, +2 produkcji ciepła", "status": "USTALONE DO TESTÓW"}, {"level": 4, "cost": 5, "name": "Atmosferyczne reaktory cieplne", "effect": "+16 ciepła, +2 produkcji ciepła", "status": "USTALONE DO TESTÓW"}, {"level": 5, "cost": 8, "name": "Planetarna inżynieria klimatu", "effect": "+16 ciepła, +3 produkcji ciepła", "status": "USTALONE DO TESTÓW"}], "status": "USTALONE DO TESTÓW"}, {"id": "ECO", "name": "Ekonomia", "levels": [{"level": 1, "cost": 1, "name": "Fundusz ekspedycyjny", "effect": "+8 M€", "status": "USTALONE DO TESTÓW"}, {"level": 2, "cost": 2, "name": "Bank Marsjański", "effect": "+16 M€", "status": "USTALONE DO TESTÓW"}, {"level": 3, "cost": 3, "name": "Marsjański rynek kapitałowy", "effect": "+8 M€, +2 produkcji M€", "status": "USTALONE DO TESTÓW"}, {"level": 4, "cost": 5, "name": "Handel międzyplanetarny", "effect": "+16 M€, +2 produkcji M€", "status": "USTALONE DO TESTÓW"}, {"level": 5, "cost": 8, "name": "Samowystarczalna gospodarka", "effect": "+16 M€, +3 produkcji M€", "status": "USTALONE DO TESTÓW"}], "status": "USTALONE DO TESTÓW"}, {"id": "RES", "name": "Badania i rozwój", "levels": [{"level": 1, "cost": 1, "name": "Laboratoria badawcze", "status": "USTALONE DO TESTÓW", "drawBonus": 1, "projectPurchasePriceME": 3, "initialDraw": 11, "researchDraw": 5, "preludeDraw": 5, "preludeKeep": 2, "effect": "+1 kart do każdej puli: projekty startowe, badania, Preludium; zakup projektu 3 M€."}, {"level": 2, "cost": 2, "name": "Marsjańskie centrum nauki", "status": "USTALONE DO TESTÓW", "drawBonus": 2, "projectPurchasePriceME": 3, "initialDraw": 12, "researchDraw": 6, "preludeDraw": 6, "preludeKeep": 2, "effect": "+2 kart do każdej puli: projekty startowe, badania, Preludium; zakup projektu 3 M€."}, {"level": 3, "cost": 3, "name": "Sieć instytutów badawczych", "status": "USTALONE DO TESTÓW", "drawBonus": 2, "projectPurchasePriceME": 2, "initialDraw": 12, "researchDraw": 6, "preludeDraw": 6, "preludeKeep": 2, "effect": "+2 kart do każdej puli: projekty startowe, badania, Preludium; zakup projektu 2 M€."}, {"level": 4, "cost": 5, "name": "Zaawansowane programy badawcze", "status": "USTALONE DO TESTÓW", "drawBonus": 3, "projectPurchasePriceME": 2, "initialDraw": 13, "researchDraw": 7, "preludeDraw": 7, "preludeKeep": 2, "effect": "+3 kart do każdej puli: projekty startowe, badania, Preludium; zakup projektu 2 M€."}, {"level": 5, "cost": 8, "name": "Planetarna sieć innowacji", "status": "USTALONE DO TESTÓW", "drawBonus": 4, "projectPurchasePriceME": 2, "initialDraw": 14, "researchDraw": 8, "preludeDraw": 8, "preludeKeep": 2, "effect": "+4 kart do każdej puli: projekty startowe, badania, Preludium; zakup projektu 2 M€."}], "status": "USTALONE DO TESTÓW", "notes": "Podczas przygotowania dobierz jedną pulę projektów (standardowo 10 + bonus) oraz pulę Preludium (standardowo 4 + bonus), przejrzyj je przed decyzją. Od pokolenia 2 dobieraj w każdej zwykłej fazie badań standardowe 4 + bonus. Kupuj dowolne wybrane projekty za cenę z tabeli, pozostałe odrzuć; standardowo wybierz 2 preludia. Rabat dotyczy wyłącznie zatrzymania projektu w przygotowaniu i zwykłych badaniach, nie zagrania, ani innych efektów kart. Zachowaj przywileje korporacji. Robocza interpretacja dla korporacji początkującej: do 10 wybranych kart z jednej puli bez opłaty, kolejne po cenie technologii; wyjątki korporacyjne i dokładna kolejność przygotowania pozostają do potwierdzenia w misjach. Jeden slot, tylko najwyższy aktywny poziom."}, {"id": "HYD", "name": "Hydrologia", "levels": [{"level": 1, "cost": 1, "name": "Eksploatacja złóż lodu", "effect": "Rabat 10 M€ na pierwszy standardowy projekt oceanu; +0 M€ za każdy pozostały samodzielnie umieszczony ocean", "status": "USTALONE DO TESTÓW"}, {"level": 2, "cost": 2, "name": "Stacje topnienia lodu", "effect": "Rabat 18 M€ na pierwszy standardowy projekt oceanu; +0 M€ za każdy pozostały samodzielnie umieszczony ocean", "status": "USTALONE DO TESTÓW"}, {"level": 3, "cost": 3, "name": "Marsjańskie zbiorniki wodne", "effect": "Rabat 18 M€ na pierwszy standardowy projekt oceanu; +2 M€ za każdy pozostały samodzielnie umieszczony ocean", "status": "USTALONE DO TESTÓW"}, {"level": 4, "cost": 5, "name": "Planetarna sieć hydrologiczna", "effect": "Rabat 18 M€ na pierwszy standardowy projekt oceanu; +3 M€ za każdy pozostały samodzielnie umieszczony ocean", "status": "USTALONE DO TESTÓW"}, {"level": 5, "cost": 8, "name": "Samowystarczalny obieg wody", "effect": "Rabat 18 M€ na pierwszy standardowy projekt oceanu; +5 M€ za każdy pozostały samodzielnie umieszczony ocean", "status": "USTALONE DO TESTÓW"}], "status": "USTALONE DO TESTÓW", "notes": "Rabat raz na misję, pierwszy standardowy projekt oceanu wymaga akcji. Na III–V premia za oceany umieszczone przez gracza z dowolnego źródła, z wyjątkiem darmowego oceanu z tej technologii. Standardowe premie bez zmian. Alternatywa do porównania: automatyczne umieszczenie oceanu przy przygotowaniu misji, bez akcji (niezatwierdzona). Maksymalna nominalna wartość przy 9 oceanach i wykorzystaniu rabatu: 10/18/34/42/58 M€."}, {"id": "URB", "name": "Urbanistyka", "levels": [{"level": 1, "cost": 1, "name": "Osady marsjańskie", "effect": "Rabat 8 M€ na pierwszy standardowy projekt miasta; +0 M€ za każde nowe sąsiedztwo własnego miasta i własnej zieleni", "status": "USTALONE DO TESTÓW"}, {"level": 2, "cost": 2, "name": "Kolonie mieszkalne", "effect": "Rabat 15 M€ na pierwszy standardowy projekt miasta; +0 M€ za każde nowe sąsiedztwo własnego miasta i własnej zieleni", "status": "USTALONE DO TESTÓW"}, {"level": 3, "cost": 3, "name": "Zielone miasta", "effect": "Rabat 15 M€ na pierwszy standardowy projekt miasta; +2 M€ za każde nowe sąsiedztwo własnego miasta i własnej zieleni", "status": "USTALONE DO TESTÓW"}, {"level": 4, "cost": 5, "name": "Metropolie marsjańskie", "effect": "Rabat 20 M€ na pierwszy standardowy projekt miasta; +3 M€ za każde nowe sąsiedztwo własnego miasta i własnej zieleni", "status": "USTALONE DO TESTÓW"}, {"level": 5, "cost": 8, "name": "Cywilizacja planetarna", "effect": "Rabat 25 M€ na pierwszy standardowy projekt miasta; +4 M€ za każde nowe sąsiedztwo własnego miasta i własnej zieleni", "status": "USTALONE DO TESTÓW"}], "status": "USTALONE DO TESTÓW", "notes": "Rabat raz na misję; obowiązują zwykłe zasady projektu standardowego. Premia za każdą nowo utworzoną parę własnego miasta i własnej zieleni, niezależnie od kolejności ich budowy, rozliczana raz przy umieszczaniu obszaru. Bez premii za neutralne obszary. Alternatywa do testów: premie III–V 1/2/3 M€ zamiast 2/3/4; nieaktywna."}, {"id": "CRI", "name": "Zarządzanie kryzysowe", "levels": [{"level": 1, "cost": 1, "name": "Procedury awaryjne", "status": "USTALONE DO TESTÓW", "eventDraw": 2, "eventKeep": 1, "moneyReduction": 2, "otherResourceReduction": 1, "effect": "Redukcja 2 M€ i 1 każdego innego zasobu; przy obu wydarzeniach dobierz 2, wybierz 1."}, {"level": 2, "cost": 2, "name": "System wczesnego ostrzegania", "status": "USTALONE DO TESTÓW", "eventDraw": 2, "eventKeep": 1, "moneyReduction": 4, "otherResourceReduction": 2, "effect": "Redukcja 4 M€ i 2 każdego innego zasobu; przy obu wydarzeniach dobierz 2, wybierz 1."}, {"level": 3, "cost": 3, "name": "Centrum zarządzania kryzysowego", "status": "USTALONE DO TESTÓW", "eventDraw": 3, "eventKeep": 1, "moneyReduction": 4, "otherResourceReduction": 2, "effect": "Redukcja 4 M€ i 2 każdego innego zasobu; przy obu wydarzeniach dobierz 3, wybierz 1."}, {"level": 4, "cost": 5, "name": "Planetarny system bezpieczeństwa", "status": "USTALONE DO TESTÓW", "eventDraw": 3, "eventKeep": 1, "moneyReduction": 6, "otherResourceReduction": 3, "effect": "Redukcja 6 M€ i 3 każdego innego zasobu; przy obu wydarzeniach dobierz 3, wybierz 1."}, {"level": 5, "cost": 8, "name": "Autonomiczna sieć reagowania", "status": "USTALONE DO TESTÓW", "eventDraw": 4, "eventKeep": 1, "moneyReduction": 6, "otherResourceReduction": 3, "effect": "Redukcja 6 M€ i 3 każdego innego zasobu; przy obu wydarzeniach dobierz 4, wybierz 1."}], "status": "USTALONE DO TESTÓW", "notes": "Przy obu losowych wydarzeniach dobierz wskazaną liczbę różnych kart jednocześnie, przy pierwszym odkładając katastrofy na bok aż do uzyskania pełnej puli dozwolonych kart. Wybierz jedną do rozpatrzenia, niewybrane i pominięte wtasuj po rozpatrzeniu; bez ponawiania lub anulowania wybranej karty. Redukuj każdą dopłatę osobno oraz każdy rodzaj traconego zasobu osobno, nie poniżej zera. Ochrona obejmuje koszty opcji dylematów, nie obniżenie produkcji i odrzucanie kart projektów; żadnych darmowych zasobów, nie dotyczy wydarzeń korporacyjnych. Robocza interpretacja do potwierdzenia: najpierw obniż kwotę wydrukowanej straty, następnie ogranicz rzeczywistą stratę do zapasów; w dylemacie sprawdź dostępność po redukcji. Dla kosztu zakupu karty z wydarzeniem redukuj dopłatę wydarzenia oddzielnie od ceny zakupu. Jeden slot, tylko najwyższy aktywny poziom."}], "events": [{"id": "INC-01", "name": "Opóźnienie dostaw", "type": "Kryzys gospodarczy", "severity": "incydent", "story": "Statek zaopatrzeniowy nie dotarł na czas. Korporacja musi skorzystać z droższych dostaw awaryjnych.", "effect": "Strać do 5 M€.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "INC-02", "name": "Mikrowstrząsy sejsmiczne", "type": "Kryzys gospodarczy", "severity": "incydent", "story": "Niewielkie wstrząsy uszkodziły magazyny surowców przemysłowych.", "effect": "Strać do 2 stali i do 1 energii.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "INC-03", "name": "Lokalna burza pyłowa", "type": "Kryzys gospodarczy", "severity": "incydent", "story": "Pył przedostał się do instalacji biologicznych i energetycznych.", "effect": "Strać do 2 roślin i do 2 energii.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "INC-04", "name": "Kontrola bezpieczeństwa", "type": "Ograniczenie operacyjne", "severity": "incydent", "story": "Inspektorzy nakładają dodatkowe wymagania techniczne na nowe inwestycje.", "effect": "Najbliższa zagrywana karta projektu kosztuje dodatkowe 4 M€.", "duration": "do działania", "status": "USTALONE DO TESTÓW"}, {"id": "INC-05", "name": "Niedobór pracowników", "type": "Ograniczenie operacyjne", "severity": "incydent", "story": "Brakuje wykwalifikowanych specjalistów do realizacji nowych przedsięwzięć.", "effect": "Każdy płatny projekt standardowy w bieżącym pokoleniu kosztuje dodatkowe 2 M€.", "duration": "pokolenie", "status": "USTALONE DO TESTÓW"}, {"id": "INC-06", "name": "Zakłócenia komunikacji", "type": "Ograniczenie operacyjne", "severity": "incydent", "story": "Problemy z transmisją danych utrudniają dostęp do dokumentacji projektowej.", "effect": "Każda karta kupowana w najbliższej zwykłej fazie badań kosztuje dodatkowy 1 M€.", "duration": "faza badań", "status": "USTALONE DO TESTÓW"}, {"id": "INC-07", "name": "Awaria systemu chłodzenia", "type": "Dylemat strategiczny", "severity": "incydent", "story": "System regulacji temperatury wymaga natychmiastowej interwencji.", "effect": "Zapłać 4 M€ albo oddaj 3 energii.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "INC-08", "name": "Uszkodzenie modułu mieszkalnego", "type": "Dylemat strategiczny", "severity": "incydent", "story": "Koloniści wymagają pilnej naprawy infrastruktury mieszkalnej.", "effect": "Zapłać 5 M€ albo oddaj 2 stali.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "INC-09", "name": "Błąd systemu badawczego", "type": "Dylemat strategiczny", "severity": "incydent", "story": "Część dokumentacji projektowej uległa uszkodzeniu.", "effect": "Zapłać 4 M€ albo odrzuć 1 kartę projektu z ręki.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-01", "name": "Globalna burza pyłowa", "type": "Kryzys gospodarczy", "severity": "kryzys", "story": "Rozległe burze paraliżują funkcjonowanie szklarni i instalacji energetycznych.", "effect": "Strać do 4 roślin i do 4 energii.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-02", "name": "Załamanie łańcucha dostaw", "type": "Kryzys gospodarczy", "severity": "kryzys", "story": "Opóźnienia transportu międzyplanetarnego wymuszają kosztowne dostawy awaryjne.", "effect": "Strać do 10 M€.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-03", "name": "Uszkodzenie magazynów orbitalnych", "type": "Kryzys gospodarczy", "severity": "kryzys", "story": "Awaria orbitalnych systemów przeładunkowych powoduje utratę cennych materiałów.", "effect": "Strać do 3 tytanu i do 1 stali.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-04", "name": "Awaria reaktorów termicznych", "type": "Kryzys gospodarczy", "severity": "kryzys", "story": "Rozszczelnienie instalacji powoduje utratę zgromadzonej energii cieplnej.", "effect": "Strać do 8 ciepła i do 3 energii.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-05", "name": "Blokada transportu orbitalnego", "type": "Ograniczenie operacyjne", "severity": "kryzys", "story": "Problemy techniczne floty transportowej zwiększają koszty przedsięwzięć kosmicznych.", "effect": "Najbliższa zagrywana karta projektu z symbolem kosmosu kosztuje dodatkowe 9 M€.", "duration": "do działania", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-06", "name": "Kryzys sektora budowlanego", "type": "Ograniczenie operacyjne", "severity": "kryzys", "story": "Niedobór specjalistów i materiałów spowalnia inwestycje infrastrukturalne.", "effect": "Każda karta projektu z symbolem budowli zagrywana w bieżącym pokoleniu kosztuje dodatkowe 3 M€.", "duration": "pokolenie", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-07", "name": "Awaria sprzętu terenowego", "type": "Ograniczenie operacyjne", "severity": "kryzys", "story": "Awaria ciężkiego sprzętu wykorzystywanego do przygotowywania powierzchni Marsa wymusza wynajęcie zastępczych maszyn.", "effect": "Najbliższy standardowy projekt oceanu, miasta lub zieleni kosztuje dodatkowe 8 M€.", "duration": "do działania", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-08", "name": "Paraliż administracyjny", "type": "Ograniczenie operacyjne", "severity": "kryzys", "story": "Rozbudowane procedury administracyjne utrudniają realizację nowych przedsięwzięć.", "effect": "Każda karta projektu zagrywana w bieżącym pokoleniu kosztuje dodatkowe 3 M€.", "duration": "pokolenie", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-09", "name": "Ewakuacja kolonistów", "type": "Dylemat strategiczny", "severity": "kryzys", "story": "Uszkodzenie modułów mieszkalnych wymaga natychmiastowej interwencji.", "effect": "Zapłać 10 M€ albo oddaj 4 stali, albo oddaj 3 tytanu.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-10", "name": "Przeciążenie sieci energetycznej", "type": "Dylemat strategiczny", "severity": "kryzys", "story": "Rosnące zapotrzebowanie na energię zagraża stabilności infrastruktury.", "effect": "Zapłać 8 M€ albo oddaj 6 energii, albo oddaj 8 ciepła.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-11", "name": "Utrata danych badawczych", "type": "Dylemat strategiczny", "severity": "kryzys", "story": "Awaria centralnego systemu informatycznego niszczy dokumentację projektową.", "effect": "Zapłać 9 M€ albo odrzuć 3 wybrane karty projektów z ręki.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KRY-12", "name": "Skażenie upraw", "type": "Dylemat strategiczny", "severity": "kryzys", "story": "Nieprzewidziane mutacje zagrażają marsjańskim hodowlom roślin.", "effect": "Zapłać 10 M€ albo oddaj 5 roślin, albo zmniejsz produkcję roślin o 1.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-01", "name": "Załamanie finansowania", "type": "Kryzys gospodarczy", "severity": "katastrofa", "story": "Ziemscy inwestorzy wstrzymują część środków przeznaczonych na ekspedycję.", "effect": "Strać do 15 M€.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-02", "name": "Katastrofa kompleksu przemysłowego", "type": "Kryzys gospodarczy", "severity": "katastrofa", "story": "Poważna awaria powoduje zniszczenie części zapasów przemysłowych.", "effect": "Strać do 4 stali i do 2 tytanu.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-03", "name": "Ekstremalna burza marsjańska", "type": "Kryzys gospodarczy", "severity": "katastrofa", "story": "Długotrwała burza uszkadza szklarnie i systemy magazynowania ciepła.", "effect": "Strać do 5 roślin i do 8 ciepła.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-04", "name": "Paraliż logistyczny", "type": "Ograniczenie operacyjne", "severity": "katastrofa", "story": "Awaria głównego centrum dystrybucyjnego powoduje drastyczny wzrost kosztów inwestycji.", "effect": "Najbliższa zagrywana karta projektu kosztuje dodatkowe 12 M€.", "duration": "do działania", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-05", "name": "Stan wyjątkowy", "type": "Ograniczenie operacyjne", "severity": "katastrofa", "story": "Korporacja musi wdrożyć kosztowne procedury awaryjne podczas realizacji wszystkich nowych inwestycji.", "effect": "Każda karta projektu zagrywana w bieżącym pokoleniu kosztuje dodatkowe 4 M€.", "duration": "pokolenie", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-06", "name": "Awaria sieci informatycznej", "type": "Ograniczenie operacyjne", "severity": "katastrofa", "story": "Utrata dostępu do centralnych baz danych znacznie utrudnia pozyskiwanie nowych projektów.", "effect": "Każda karta kupowana w bieżącej fazie badań kosztuje dodatkowe 3 M€.", "duration": "faza badań", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-07", "name": "Katastrofa energetyczna", "type": "Dylemat strategiczny", "severity": "katastrofa", "story": "Uszkodzenie centralnych instalacji energetycznych wymaga natychmiastowych napraw.", "effect": "Zapłać 15 M€ albo oddaj 8 energii i 8 ciepła, albo zmniejsz produkcję energii o 1 i zapłać 6 M€.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-08", "name": "Katastrofa transportu orbitalnego", "type": "Dylemat strategiczny", "severity": "katastrofa", "story": "Utrata statku transportowego wymusza uruchomienie rezerw ekspedycyjnych.", "effect": "Zapłać 15 M€ albo oddaj 5 tytanu, albo oddaj 6 stali.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}, {"id": "KAT-09", "name": "Kryzys biologiczny", "type": "Dylemat strategiczny", "severity": "katastrofa", "story": "Skażenie kompleksów biologicznych wymaga przeprowadzenia kosztownej dekontaminacji.", "effect": "Zapłać 14 M€ albo oddaj 8 roślin, albo zmniejsz produkcję roślin o 1 i zapłać 5 M€.", "duration": "natychmiast", "status": "USTALONE DO TESTÓW"}], "eventRules": {"status": "USTALONE / LICZBY DO TESTÓW", "deckSize": 30, "severityCounts": [9, 12, 9], "mechanicCounts": [10, 10, 10], "severityOrder": ["incydent", "kryzys", "katastrofa"], "poolSize": 15, "poolsByChapter": [[8, 5, 2], [6, 6, 3], [5, 6, 4], [3, 7, 5], [2, 6, 7], [2, 6, 7]], "eventGenerationsByChapter": [[5, 10], [5, 10], [5, 9], [4, 8], [4, 8], [4, 8]], "finalNumbersStatus": "PROPOZYCJA DO TESTÓW — NIE ZATWIERDZONE", "drawCount": 2, "timing": "beforeResearch", "newPoolEachAttempt": true, "resetAfterMission": true, "firstDrawExcludeCatastrophes": true, "returnSkippedCatastrophesAfterFirst": true, "resolvedReturnDuringMission": false, "corporateEventsOptional": true, "separateCorporateDeck": false, "identicalBack": true, "positiveEvents": false, "rulesText": ["- 30 kart: 9 incydentów (I), 12 kryzysów (II), 9 katastrof (III); po 10 kart każdego rodzaju mechaniki: straty bezpośrednie, ograniczenia operacyjne, dylematy. Bez jednoznacznie pozytywnych wydarzeń; przeciwwaga dla efektu kuli śnieżnej, nie kara za zakup technologii.", "- Przed każdą misją, także powtórką, losuj nowy zestaw 15 z pełnej puli 30, zgodnie z proporcjami rozdziału. Tasuj jedną zakrytą talię. Identyczny rewers, oznaczenie zagrożenia tylko na awersie.", "- Dwa obowiązkowe wydarzenia losowe, przed fazą badań wskazanego pokolenia. Pierwsze: pomijaj katastrofy i dobieraj dalej, aż trafisz na incydent lub kryzys; po rozpatrzeniu wtasuj pominięte katastrofy z powrotem. Drugie: dowolny poziom. Rozpatrzona karta nie wraca do talii podczas misji. Po misji pełny reset do 30 kart.", "- Wydarzenia korporacyjne opcjonalne, zapisane w zasadach specjalnych misji, bez osobnej talii. Finał używa tego samego systemu.", "- Natychmiastowe: rozpatrz i odłóż. Czasowe: karta odkryta do końca wskazanej fazy/pokolenia. Do wykonania działania: karta odkryta aż do wykonania wskazanego działania lub końca misji. Aktywne efekty kumulują się, np. +4 i +3 M€ przy pierwszym projekcie, kolejne +3 M€.", "- Straty zasobów ograniczone do posiadanych ilości. Bez zadłużenia i kar zastępczych za zwykłą utratę. Dylemat: wybierz opcję możliwą do pełnego opłacenia; jeśli żadna nie jest dostępna, strać posiadane M€ do wysokości kosztu czysto finansowego.", "- Bez cofania globalnych wskaźników i WT, niszczenia obszarów, odbierania technologii, skracania misji i usuwania zagranych kart projektów. Obniżenie produkcji tylko jako dobrowolny wariant dylematu (nie poniżej dopuszczalnego minimum).", "- Bez dodatkowych znaczników i komponentów poza kartami. Ostateczna ikonografia autorska Fan Expansion Premium, nie kopia symboli oryginalnej gry."], "technologyIntegration": {"status": "USTALONE DO TESTÓW", "sameDrawBothEvents": true, "returnUnchosenAfterResolution": true, "resolvedReturnDuringMission": false, "firstDrawExcludeCatastrophes": true, "corporateEventsAffected": false, "rules": "Przy obu losowych wydarzeniach dobierz wskazaną liczbę różnych kart jednocześnie, przy pierwszym odkładając katastrofy na bok aż do uzyskania pełnej puli dozwolonych kart. Wybierz jedną do rozpatrzenia, niewybrane i pominięte wtasuj po rozpatrzeniu; bez ponawiania lub anulowania wybranej karty. Redukuj każdą dopłatę osobno oraz każdy rodzaj traconego zasobu osobno, nie poniżej zera. Ochrona obejmuje koszty opcji dylematów, nie obniżenie produkcji i odrzucanie kart projektów; żadnych darmowych zasobów, nie dotyczy wydarzeń korporacyjnych. Robocza interpretacja do potwierdzenia: najpierw obniż kwotę wydrukowanej straty, następnie ogranicz rzeczywistą stratę do zapasów; w dylemacie sprawdź dostępność po redukcji. Dla kosztu zakupu karty z wydarzeniem redukuj dopłatę wydarzenia oddzielnie od ceny zakupu. Jeden slot, tylko najwyższy aktywny poziom."}}};
 const KEY='great-expedition-companion-m01-002', DIFF={Odkrywca:{pr:5,pz:85},Kolonizator:{pr:3,pz:100},Pionier:{pr:1,pz:115},IV:{pr:0,pz:130,label:'Terraformator'}}, GOALS=['Temperatura +8°C','Poziom tlenu 14%','9 oceanów','Minimum 2 własne miasta','Minimum 4 różne własne obszary zieleni','Minimum 1 własne miasto przy oceanie','Minimum 4 sąsiedztwa własnych miast z własną zielenią'], TAGS=['Budowla','Kosmos','Energia','Nauka','Jowisz','Ziemia','Roślinność','Mikroby','Zwierzęta','Miasto','Uniwersalny'], COLORS=['#688C3C','#A47748','#424D70','#8863A4','#BD5133','#C29B32','#377F83','#337CB4','#777E86','#B17432'], ROM=['','I','II','III','IV','V'];
 const T=DATA.technologies,E=DATA.events, mapE=Object.fromEntries(E.map(e=>[e.id,e])), mapT=Object.fromEntries(T.map(t=>[t.id,t]));
@@ -144,7 +157,7 @@ function validate(s){if(!s||s.schemaVersion!==1||s.ruleVersion!=='0.6.0+misja01'
  s.appVersion=VERSION;
  return s
 }
-const VERSION='0.4.9', BACKUP=KEY+'-backup', ARCHIVE=KEY+'-attempts';
+const VERSION='0.5.0', BACKUP=KEY+'-backup', ARCHIVE=KEY+'-attempts';
 document.getElementById('app-version-chip').textContent=`PWA ${VERSION} · MISJA 01`;
 document.getElementById('app-version-footer').textContent=VERSION;
 function newId(){return globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2)}
@@ -152,69 +165,220 @@ let state=fresh(),tab='mission',original=null,blocked=false;
 // The open start summary belongs to Rozgrywka, independent of the selected tab.
 let summaryMode=null;
 function status(text){document.querySelector('#save-status').textContent=text}
-function archive(){
- const list=JSON.parse(localStorage.getItem(ARCHIVE)||'[]');
- if(!Array.isArray(list))throw Error('Nie można odczytać historii.');
- return list;
+// The old slot, backup and unassigned archive remain read-only.
+const STORE=KEY+'-campaigns-v2', COPY=KEY+'-pre-campaign';
+let campaigns=[],selected=-1,dirty=false;
+const clone=x=>JSON.parse(JSON.stringify(x));
+function archive(){return campaigns[selected]?.history||[]}
+function oldArchive(){
+ const rows=JSON.parse(localStorage.getItem(ARCHIVE)??'[]');
+ if(!Array.isArray(rows))throw Error('Nie można odczytać historii.');
+ return rows;
 }
-function remember(s){
- if(s.phase==='setup')return;
- const rows=archive().filter(r=>r.attemptId!==s.attemptId);
- rows.unshift({...reportData(s),saved:new Date().toISOString(),status:s.phase==='finished'?'ukończona':'przerwana'});
- localStorage.setItem(ARCHIVE,JSON.stringify(rows));
+function reportRow(s){
+ return {...reportData(s),saved:new Date().toISOString(),status:s.phase==='finished'?'ukończona':'przerwana'};
 }
-function backup(){
- if(localStorage.getItem(KEY)!==original)throw Error('Zapis zmienił się w innym oknie. Odśwież stronę.');
- if(original)localStorage.setItem(BACKUP,original);
-}
-try{
- original=localStorage.getItem(KEY);
- if(original){
-   const old=JSON.parse(original);
-   if(!old.appVersion&&!localStorage.getItem(KEY+'-v03'))localStorage.setItem(KEY+'-v03',original);
-   state=validate(old);
-   if(JSON.stringify(state)!==original){
-     const migrated=JSON.stringify(state);localStorage.setItem(KEY,migrated);original=migrated;
-   }
-   if(state.closing||state.phase==='finished')tab='report';
+function record(s,source=null,history=[]){
+ const game=validate(clone(s));
+ const rows=history.slice();
+ if(game.phase==='finished'&&!rows.some(r=>r.attemptId===game.attemptId)){
+  const row=reportRow(game);
+  if(source)row.appVersion=JSON.parse(source).appVersion||'0.3';
+  rows.unshift(row);
  }
-}catch(e){blocked=true;status('Zapis chroniony');setTimeout(()=>notify('Zachowano poprzedni zapis. '+e.message),50)}
+ return {game,history:rows,updated:new Date().toISOString(),source};
+}
+function writeLibrary(next,index){
+ if(blocked||localStorage.getItem(STORE)!==original)throw Error('Konflikt zapisu. Wyeksportuj bieżącą próbę i odśwież stronę.');
+ const text=JSON.stringify({version:2,selected:index,campaigns:next});
+ // One write for all changes, including the report. Quota errors leave the last revision intact.
+ localStorage.setItem(STORE,text);
+ original=text;campaigns=next;selected=index;dirty=false;
+}
+function loadSelected(){
+ state=validate(clone(campaigns[selected].game));
+ tab=state.closing||state.phase==='finished'?'report':'mission';
+ summaryMode=null;
+}
+function bootstrap(){
+ original=localStorage.getItem(STORE);
+ if(original!==null){
+  const db=JSON.parse(original);
+  if(db?.version!==2||!Array.isArray(db.campaigns)||!Number.isInteger(db.selected)||!db.campaigns[db.selected])throw Error('Nieznana biblioteka.');
+  const ids=new Set();
+  for(const entry of db.campaigns){
+   if(!entry?.game?.attemptId||ids.has(entry.game.attemptId)||!Array.isArray(entry.history)||!Number.isFinite(Date.parse(entry.updated)))throw Error('Niepoprawna kampania.');
+   validate(clone(entry.game));
+   ids.add(entry.game.attemptId);
+  }
+  campaigns=db.campaigns;selected=db.selected;
+ }else{
+  const raw=localStorage.getItem(KEY);
+  if(raw===null)return;
+  if(localStorage.getItem(COPY)===null)localStorage.setItem(COPY,raw);
+  if(localStorage.getItem(COPY)!==raw)throw Error('Kopia różni się od starego zapisu.');
+  const prior=JSON.parse(raw);
+  if(!prior?.appVersion&&localStorage.getItem(KEY+'-v03')===null)localStorage.setItem(KEY+'-v03',raw);
+  const entry=record(prior,raw);
+  if(localStorage.getItem(KEY)!==raw)throw Error('Stary zapis zmienił się w innym oknie.');
+  writeLibrary([entry],0);
+ }
+ loadSelected();
+}
+try{bootstrap()}catch(e){
+ blocked=true;status('Zapis chroniony');setTimeout(()=>notify('Zachowano dane. '+e.message),50);
+}
 function save(){
  try{
-   if(blocked||localStorage.getItem(KEY)!==original)throw Error('Konflikt zapisu');
-   const raw=JSON.stringify(state);
-   localStorage.setItem(KEY,raw);original=raw;
-   status('Zapisano · '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}));
-   if(state.phase==='finished')remember(state);
-   return true;
- }catch(e){status('Problem z zapisem · eksportuj JSON');return false}
+  const next=campaigns.slice(),current=next[selected];
+  if(current&&current.game.attemptId!==state.attemptId)throw Error('Inna próba.');
+  const index=current?selected:next.length;
+  next[index]=record(state,current?.source,current?.history);
+  writeLibrary(next,index);
+  status('Zapisano · '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}));
+  return true;
+ }catch(e){dirty=true;status('Problem z zapisem · eksportuj JSON');return false}
 }
-function replaceState(next){
- if(blocked&&original===null)throw Error('Brak dostępu do zapisu.');
- backup();
- if(!blocked&&state.phase!=='setup'&&next.attemptId!==state.attemptId)remember(state);
- const raw=JSON.stringify(next);
- localStorage.setItem(KEY,raw);original=raw;blocked=false;state=next;summaryMode=null;
- tab=state.closing||state.phase==='finished'?'report':'mission';
- if(state.phase==='finished')remember(state);
- status('Zapisano lokalnie');render();
+function requireClean(){
+ if(blocked||dirty)throw Error('Najpierw zabezpiecz niezapisane dane przez eksport.');
+}
+function continueCampaign(index){
+ requireClean();
+ if(index===selected){
+  if(state.phase==='finished'||state.closing)tab='report';
+  else tab='mission';
+  showGame();return;
+ }
+ if(!campaigns[index])throw Error('Brak kampanii.');
+ writeLibrary(campaigns,index);
+ loadSelected();showGame();
+}
+function replaceState(next,source=null){
+ requireClean();
+ const entries=campaigns.slice();
+ const match=entries.findIndex(c=>c.game.attemptId===next.attemptId);
+ if(match!==-1&&(match!==selected||entries[match].game.phase==='finished'))throw Error('Próba już istnieje.');
+ const index=match<0?entries.length:match;
+ entries[index]=record(next,source??entries[index]?.source,entries[index]?.history);
+ writeLibrary(entries,index);
+ loadSelected();showGame();
+}
+function importSave(raw){
+ requireClean();
+ const game=validate(JSON.parse(raw));
+ if(campaigns.some(c=>c.source===raw||c.game.attemptId===game.attemptId||c.history.some(h=>h.attemptId===game.attemptId)))return false;
+ replaceState(game,raw);return true;
+}
+function restartAttempt(){
+ requireClean();
+ if(state.phase!=='playing')return;
+ const prev=campaigns[selected],entries=campaigns.slice();
+ const clean=Object.assign(fresh(),{difficulty:state.difficulty,levels:clone(state.levels),active:[...state.active]});
+ entries[selected]=record(clean,prev.source,[reportRow(state),...prev.history]);
+ writeLibrary(entries,selected);
+ loadSelected();showGame();
 }
 function renderArchive(){
- const el=document.querySelector('#attempts');
+ document.querySelector('#attempts').innerHTML=historyRows(selected);
+}
+function dateLabel(date){return esc(new Date(date).toLocaleString('pl-PL',{dateStyle:'medium',timeStyle:'short'}))}
+function phaseLabel(s){return {setup:'Przygotowanie',playing:s.closing?'Rozliczenie':'W toku',finished:'Zakończona'}[s.phase]}
+function historyRows(index){
+ const rows=campaigns[index]?.history||[];
+ return rows.map((r,i)=>`<details class="history-row"><summary>${dateLabel(r.saved)} · ${esc(r.result?['Porażka','Brąz','Srebro','Złoto'][r.result.medal]:r.status)}</summary>
+ <p>${esc(r.difficultyName)} · pokolenie ${esc(r.generation)} · ${esc(r.score??'—')} PZ · WT ${esc(r.wt??'—')}</p>
+ <p>${esc(r.notes)}</p>${btn('historyReport','Pobierz raport JSON',index+','+i)}</details>`).join('')||'<p class="muted">Brak zakończonych lub przerwanych prób.</p>';
+}
+function campaignTitle(i){return 'Kampania '+String(i+1).padStart(2,'0')}
+// No scenario factory until 06 approves mission 02. A preview never calls fresh(), start() or save().
+const M02=Object.freeze({id:2,chapter:1,corporation:'Cheung Shing Mars',scenario:null});
+function mission02Preview(entry){
+ const s=entry.game;
+ if(s.phase!=='finished')return null;
+ return {
+  mission:M02.id,fromAttempt:s.attemptId,
+  difficulty:s.difficulty,levels:{...s.levels},active:[...s.active],remainingPR:pr(s),
+  supportSteel:s.result.medal?s.result.supportSteel:0,
+  board:null,deck:null
+ };
+}
+function missionChoices(i){
+ const entry=campaigns[i],s=entry.game,next=mission02Preview(entry);
+ return `<h3>Wybór misji · Rozdział I</h3>
+ <section class="mission-slot"><h3>01 · Pierwszy krok</h3>
+ <p>${phaseLabel(s)} · pokolenie ${s.generation}</p>
+ ${btn('continue',next?'Zobacz rozliczenie 01':s.phase==='setup'?'Otwórz odprawę 01':'Wznów misję 01',i,false,'primary')}</section>
+ <details class="mission-slot" id="mission-02"><summary>02 · ${esc(M02.corporation)} · Zablokowana</summary>
+ <p>Scenariusz czeka na zatwierdzenie. Podgląd nie zmienia kampanii.</p>
+ ${next?`<h3>Przygotowanie misji 02</h3>
+ <p>${esc(difficultyName(next.difficulty))} · ${next.remainingPR} PR do przeniesienia</p>
+ <p>Odblokowane poziomy technologii zostają zachowane. ${next.supportSteel?'Wsparcie z 01 na start misji 02 · +'+next.supportSteel+' stali.':'Brak wsparcia z misji 01.'}</p>`:'<p>Najpierw rozlicz misję 01.</p>'}
+ <div class="pending-goals">${['Cel misji','Cel korporacyjny','Próg PZ'].map(label=>`<p><b>${label}</b> · oczekuje na zatwierdzenie</p>`).join('')}</div>
+ <button disabled>Misja 02 niedostępna</button></details>`;
+}
+function campaignDetails(i){
+ const entry=campaigns[i],s=entry.game;
+ const medals=['Brąz','Srebro','Złoto'].map((m,n)=>m+' · '+entry.history.filter(r=>r.result?.medal===n+1).length);
+ return `<div class="panel"><div class="eyebrow">Rozdział I</div><h2>${campaignTitle(i)}</h2>
+ <p>${esc(difficultyName(s.difficulty))} · ${pr(s)} PR</p>
+ <p>${medals.join(' &nbsp; ')}</p>
+ <h3>Technologie</h3>${T.filter(t=>s.levels[t.id]).map(t=>`<p>${esc(t.name)} ${ROM[s.levels[t.id]]} ${s.active.includes(t.id)?'· aktywna':''}</p>`).join('')||'Brak zakupionych technologii.'}
+ ${missionChoices(i)}
+ <h3>Historia prób</h3>${historyRows(i)}
+ <div class="actions">${btn('campaigns','Wszystkie kampanie')}</div></div>`;
+}
+function legacyTools(){
  try{
-   const rows=archive();
-   el.innerHTML=(localStorage.getItem(BACKUP)?btn('restore','Przywróć poprzedni zapis'):'')+
-     (localStorage.getItem(KEY+'-v03')?btn('legacy','Pobierz kopię 0.3'):'')+
-     (blocked?btn('raw','Pobierz chroniony zapis'):'')+
-     rows.map((r,i)=>`<div class="history-row">${esc(new Date(r.saved).toLocaleDateString('pl-PL'))} · ${esc(difficultyName(r.difficulty))} · pok. ${esc(r.generation)} · ${esc(r.result?['Porażka','Brąz','Srebro','Złoto'][r.result.medal]:r.status)} · ${esc(r.score??'—')} PZ ${btn('oldReport','Pobierz raport',i)}</div>`).join('');
- }catch{el.textContent='Historia jest niedostępna.'}
+  const files=[[COPY,'Kopia sprzed migracji'],[KEY,'Dawny zapis misji 01'],[BACKUP,'Poprzednia kopia misji 01'],[KEY+'-v03','Kopia 0.3'],[ARCHIVE,'Dawne archiwum JSON']];
+  if(blocked)files.push([STORE,'Pobierz chronioną bibliotekę']);
+  const buttons=files.filter(([key])=>localStorage.getItem(key)!==null).map(([key,title])=>btn('raw',title,key)).join('');
+  let history='';
+  try{history=oldArchive().map((r,i)=>`<div class="history-row">${dateLabel(r.saved)} · Próba ${i+1} ${btn('oldReport','Pobierz raport',i)}</div>`).join('')}catch{history='Archiwum można pobrać w całości.'}
+  return buttons?`<details ${blocked?'open':''}><summary>Poprzednie zapisy i archiwum bez przypisania</summary><div class="actions">${buttons}</div>${history}</details>`:'';
+ }catch{return 'Brak dostępu do pamięci urządzenia.'}
+}
+function switchScreen(inGame){
+ document.querySelector('#workspace').hidden=!inGame;
+ document.querySelector('header').hidden=!inGame;
+ document.querySelector('#library').hidden=inGame;
+ document.querySelector('#campaign-nav').hidden=!inGame;
+}
+function showGame(){
+ switchScreen(true);status('Zapis lokalny');render();
+ document.querySelector('header').scrollIntoView();
+}
+function showLibrary(i=null){
+ switchScreen(false);
+ const el=document.querySelector('#library');
+ if(i!==null&&!blocked)el.innerHTML=campaignDetails(i);
+ else el.innerHTML=`<div class="eyebrow">Great Expedition · Na tym urządzeniu</div><h1>Moje kampanie</h1>
+ ${blocked?'<div class="notice">Zapis chroniony. Nie udało się otworzyć biblioteki. Pobierz dane przed próbą naprawy.</div>':
+ `<p class="muted">Kampanie są przechowywane tylko w tej przeglądarce. Wyeksportuj zapis przed zmianą urządzenia.</p>
+ <div class="actions">${btn('newCampaign','Nowa kampania','',false,'primary')}${btn('import','Importuj zapis JSON')}</div>
+ <div class="saves">${campaigns.map(({game:s,updated},index)=>`<article class="panel">
+ <div class="eyebrow">${dateLabel(updated)}</div><h2>${campaignTitle(index)}</h2>
+ <p>01 · Pierwszy krok</p><p class="muted">${phaseLabel(s)} · pokolenie ${s.generation}</p>
+ <div class="actions">${btn('continue',s.phase==='finished'?'Zobacz wynik':'Kontynuuj',index)}${btn('details','Szczegóły',index)}</div>
+ </article>`).join('')}</div>`}
+ ${legacyTools()}`;
+ el.scrollIntoView();
+}
+function downloadRaw(key){
+ if(![STORE,KEY,COPY,BACKUP,ARCHIVE,KEY+'-v03'].includes(key))return;
+ const value=localStorage.getItem(key);
+ if(value===null)return;
+ const url=URL.createObjectURL(new Blob([value],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download=key+'.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function notify(msg){let el=document.querySelector('#toast');el.textContent=msg;el.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.style.display='none',4500)}
 function commit(){if(!save())notify("Nie udało się zapisać. Wyeksportuj JSON przed zamknięciem.");render()}
 function btn(action,label,arg='',disabled=false,cls=''){return `<button class="${cls}" data-action="${action}" data-arg="${esc(arg)}" ${disabled?'disabled':''}>${label}</button>`}
 function lock(){return state.phase!=='setup'}
 function render(){const s=state;
- if(blocked)document.querySelector('#tools').open=true;
+ if(blocked||selected<0){showLibrary();return}
+ document.querySelector('#restart').hidden=s.phase!=='playing';
+ document.querySelector('#campaign-nav [data-action=current]').textContent=campaignTitle(selected)+' · Szczegóły';
  renderArchive();
  document.querySelector('#stats').classList.toggle('playing',s.phase==='playing');
  document.querySelector('#stats').innerHTML=`<div class="stat"><small>Pokolenie</small><strong>${s.generation} / 14</strong><small>${s.phase==='setup'?'Przygotowanie':s.phase==='finished'?'Zakończono':'W toku'}</small></div><div class="stat"><small>Dostępne PR</small><strong>${pr(s)}</strong><small>Wydano ${spent(s)} PR</small></div><div class="stat"><small>Aktywne gałęzie</small><strong>${s.active.length} / 2</strong><small>Bez opłaty aktywacyjnej</small></div><div class="stat"><small>Próg PZ · ${esc(difficultyName(s.difficulty))}</small><strong>${DIFF[s.difficulty].pz}</strong><small>${s.score===''?'Wynik do wpisania na koniec':esc(s.score)+' PZ'}</small></div>`;document.querySelector('#nav').innerHTML=[['mission',s.phase==='setup'?'Odprawa':'Rozgrywka'],['tech','Technologie'],['report','Rozliczenie']].map(([id,l])=>`<button data-action="tab" data-arg="${id}" class="${tab===id?'selected':''}">${l}${id==='mission'&&s.pending?' •':''}</button>`).join('');document.querySelector('#content').innerHTML=({mission:s.phase==='setup'?renderMission:renderGame,tech:renderTech,report:renderReport})[tab]();}
@@ -250,7 +414,29 @@ function renderTech(){let s=state;return `<div class="panel" style="margin-botto
  ${btn('start','Rozpocznij misję','',false,'primary')}
  </div>`:''}`}
 function severity(e){return {incydent:'#a5ad77',kryzys:'#d7a05f',katastrofa:'#e58472'}[e.severity]}
-function cardEvent(e,extra=''){return `<article class="event" style="--sev:${severity(e)}"><div class="eyebrow" style="color:${severity(e)}">${esc(e.severity)} · ${esc(e.type)}</div><h3>${esc(e.name)}</h3><p class="story">${esc(e.story)}</p><div class="effect">${esc(e.effect)}</div><small>Czas trwania: ${esc(e.duration)}</small>${extra}</article>`}
+// Public artwork is drawn inline. Reports and accessible labels use the original text.
+const tagShapes={
+ kosmosu:`<circle cx="16" cy="16" r="15" fill="#30343d" stroke="#96999d"/>
+ <path d="M3 14a13 13 0 0 1 26 0Q15 20 3 14" fill="#565b63"/>
+ <path fill="#f2bc3c" d="M16 2l2 10 8-6-6 8 10 2-10 2 6 8-8-6-2 10-2-10-8 6 6-8-10-2 10-2-6-8 8 6Z"/>
+ <circle cx="16" cy="16" r="4.3" fill="#fff49c" stroke="#b17432" stroke-width="1.2"/>`,
+ budowli:`<circle cx="16" cy="16" r="15" fill="#a96f43" stroke="#e1ae79"/>
+ <path d="M3 14a13 13 0 0 1 26 0Q15 20 3 14" fill="#c79161"/>
+ <path d="M5 22V13L16 7l11 6v9Z" fill="#321f18" stroke="#21150f" stroke-linejoin="round"/>
+ <path d="M6 13.5L16 8l10 5.5V16H6Z" fill="#66432c"/>
+ <path d="M10 22v-5h12v5" fill="#533320"/>`
+};
+// Optional PNGs are embedded at build time in an untracked local copy only.
+const localTagPng={};
+function tagIcon(name){
+ if(localTagPng[name])return `<img alt="" aria-hidden="true" src="data:image/png;base64,${localTagPng[name]}">`;
+ return `<svg aria-hidden="true" focusable="false" viewBox="0 0 32 32">${tagShapes[name].replace(/>\s+</g,'><')}</svg>`;
+}
+function eventEffect(text){
+ return esc(text).replace(/(symbolem )(kosmosu|budowli)\b/g,(_,prefix,name)=>
+  prefix+`<span class="card-tag">${name}${tagIcon(name)}</span>`);
+}
+function cardEvent(e,extra=''){return `<article class="event" style="--sev:${severity(e)}"><div class="eyebrow" style="color:${severity(e)}">${esc(e.severity)} · ${esc(e.type)}</div><h3>${esc(e.name)}</h3><p class="story">${esc(e.story)}</p><div class="effect">${eventEffect(e.effect)}</div><small>Czas trwania: ${esc(e.duration)}</small>${extra}</article>`}
 function renderGame(){
  if(summaryMode)return renderSummary();
  const s=state,c=currentLevel(s,'CRI'),next=[5,10].find(g=>g>s.generation);
@@ -369,7 +555,7 @@ function renderReport(){
  <div class="panel">${missionGoals(s,true)}${corporateGoal(s,true)}</div>
  <div class="panel">${pointsGoal(s,true)}${medalGuide()}
  <h3 class="report-heading">${s.generation===14||s.closing||s.phase==='finished'?'Wynik końcowy':'Rozliczenie'} · pokolenie ${s.generation}</h3>
-<details><summary>Dane do raportu fizycznej próby</summary><label class="field">Zestaw i użyte karty promocyjne<textarea id="kit" ${disabled?'disabled':''}>${esc(s.kit)}</textarea></label><label class="field">Pokolenie ukończenia terraformacji (opcjonalnie)<input id="terraform" type="text" placeholder="np. 12 / nie ukończono" value="${esc(s.terraform)}" ${disabled?'disabled':''}></label><label class="field">Strategia i trudność<textarea id="notes" ${disabled?'disabled':''} placeholder="Strategia, tempo rozwoju, trudność, odczucia">${esc(s.notes)}</textarea></label><label class="field">Uwagi o obsłudze aplikacji<textarea id="ux" ${disabled?'disabled':''}>${esc(s.ux)}</textarea></label></details>${s.phase==='playing'?`<div class="notice">${(s.generation===14||s.closing)?'Po produkcji wykonaj standardową końcową zamianę roślin na zieleń (bez wzrostu tlenu). Zaktualizuj cele i PZ.':'Jeśli po produkcji wszystkie trzy kryteria są spełnione, rozpocznij końcowe rozliczenie. W przeciwnym razie wróć do gry. Nie zamieniaj roślin w ramach końcowej akcji, jeśli gra trwa dalej.'}</div><div class="actions">${btn('end',(s.generation===14||s.closing)?'Rozlicz misję':'Zakończ przed terminem','',false,'primary')}${s.closing?'':btn('tab','Wróć do rozgrywki','mission')}</div>`:s.phase==='finished'?`<div class="notice">Wynik zapisany. ${s.result.medal?'Wsparcie kolejnej misji: +3 stali.':'Brak wsparcia.'}</div><div class="actions">${btn('report','Pobierz raport testowy JSON','',false,'primary')}${btn('copy','Kopiuj raport tekstowy')}${btn('export','Eksport pełnego zapisu')}</div>`:'<p class="muted">Rozpocznij misję w zakładce odprawy.</p>'}</div></div>`}
+<details><summary>Dane do raportu fizycznej próby</summary><label class="field">Zestaw i użyte karty promocyjne<textarea id="kit" ${disabled?'disabled':''}>${esc(s.kit)}</textarea></label><label class="field">Pokolenie ukończenia terraformacji (opcjonalnie)<input id="terraform" type="text" placeholder="np. 12 / nie ukończono" value="${esc(s.terraform)}" ${disabled?'disabled':''}></label><label class="field">Strategia i trudność<textarea id="notes" ${disabled?'disabled':''} placeholder="Strategia, tempo rozwoju, trudność, odczucia">${esc(s.notes)}</textarea></label><label class="field">Uwagi o obsłudze aplikacji<textarea id="ux" ${disabled?'disabled':''}>${esc(s.ux)}</textarea></label></details>${s.phase==='playing'?`<div class="notice">${(s.generation===14||s.closing)?'Po produkcji wykonaj standardową końcową zamianę roślin na zieleń (bez wzrostu tlenu). Zaktualizuj cele i PZ.':'Jeśli po produkcji wszystkie trzy kryteria są spełnione, rozpocznij końcowe rozliczenie. W przeciwnym razie wróć do gry. Nie zamieniaj roślin w ramach końcowej akcji, jeśli gra trwa dalej.'}</div><div class="actions">${btn('end',(s.generation===14||s.closing)?'Rozlicz misję':'Zakończ przed terminem','',false,'primary')}${s.closing?'':btn('tab','Wróć do rozgrywki','mission')}</div>`:s.phase==='finished'?`<div class="notice">Wynik zapisany. Podgląd kolejnej misji znajdziesz w szczegółach kampanii.</div><div class="actions">${btn('current','Wybór misji')}${btn('report','Pobierz raport testowy JSON','',false,'primary')}${btn('copy','Kopiuj raport tekstowy')}${btn('export','Eksport pełnego zapisu')}</div>`:'<p class="muted">Rozpocznij misję w zakładce odprawy.</p>'}</div></div>`}
 function start(s){s.pool=shuffled(DATA.eventRules.severityOrder.flatMap((sev,i)=>shuffled(E.filter(e=>e.severity===sev)).slice(0,DATA.eventRules.poolsByChapter[0][i]).map(e=>e.id)));s.deck=[...s.pool];s.phase='playing'}
 function schedule(s){if(![5,10].includes(s.generation)||s.history.some(h=>h.gen===s.generation)||s.pending)return;let n=currentLevel(s,'CRI')?.eventDraw??1, ids=[],skipped=[];while(ids.length<n&&s.deck.length){let id=s.deck.shift();if(s.generation===5&&mapE[id].severity==='katastrofa')skipped.push(id);else ids.push(id)}s.pending={gen:s.generation,ids,skipped};}
 function choose(s,id){if(!s.pending?.ids.includes(id))throw Error('Brak takiego wyboru.');const p=s.pending;let h={gen:p.gen,id,drawn:[...p.ids],skipped:[...p.skipped],returned:[...p.ids.filter(x=>x!==id),...p.skipped],active:true,note:''};s.history.push(h);s.deck=shuffled([...s.deck,...h.returned]);s.pending=null;}
@@ -397,28 +583,29 @@ if(a==='tab'||a==='summary'){
  else summaryMode=id==='open'?'review':null;
  render();document.querySelector('#nav').scrollIntoView();return;
 }
-switch(a){case'buy':if(lock())return;let next=mapT[id].levels[s.levels[id]];if(next&&pr(s)>=next.cost)s.levels[id]++;break;case'undo':if(lock())return;s.levels[id]=Math.max(0,s.levels[id]-1);if(!s.levels[id])s.active=s.active.filter(x=>x!==id);break;case'toggle':if(lock())return;if(s.active.includes(id))s.active=s.active.filter(x=>x!==id);else if(s.active.length<2&&s.levels[id])s.active.push(id);break;case'start':if(s.phase!=='setup')return;if(!confirm('Rozpocząć misję? Technologie i trudność zostaną zablokowane.'))return;start(s);summaryMode='first';tab='mission';break;case'choose':choose(s,id);break;case'resolve':s.history[Number(id)].active=false;break;case'advance':advance(s);tab='mission';break;case'end':
+switch(a){
+ case'campaigns':if(!blocked)requireClean();showLibrary();return;
+ case'current':requireClean();showLibrary(selected);return;
+ case'details':showLibrary(Number(id));return;
+ case'continue':continueCampaign(Number(id));return;
+ case'newCampaign':replaceState(fresh());return;
+ case'historyReport':{
+   const [index,row]=id.split(',').map(Number);
+   download('raport-'+id+'.json',campaigns[index].history[row]);return;
+ }
+ case'buy':if(lock())return;let next=mapT[id].levels[s.levels[id]];if(next&&pr(s)>=next.cost)s.levels[id]++;break;case'undo':if(lock())return;s.levels[id]=Math.max(0,s.levels[id]-1);if(!s.levels[id])s.active=s.active.filter(x=>x!==id);break;case'toggle':if(lock())return;if(s.active.includes(id))s.active=s.active.filter(x=>x!==id);else if(s.active.length<2&&s.levels[id])s.active.push(id);break;case'start':if(s.phase!=='setup')return;if(!confirm('Rozpocząć misję? Technologie i trudność zostaną zablokowane.'))return;start(s);summaryMode='first';tab='mission';break;case'choose':choose(s,id);break;case'resolve':s.history[Number(id)].active=false;break;case'advance':advance(s);tab='mission';break;case'end':
  if(s.generation<14&&missing(s).length){
    alert('Do wcześniejszego złota (+1 PR) brakuje:\n• '+missing(s).join('\n• '));return;
  }
- if((s.generation===14||s.closing)&&!confirm('Czy wykonałeś ostatnią produkcję, końcową zieleń, zaznaczyłeś wszystkie spełnione cele i podliczyłeś PZ?'))return;endGeneration(s);summaryMode=null;if(s.pending)tab='mission';else tab='report';break;case'export':download('great-expedition-zapis-m01.json',s);return;case'report':download('great-expedition-raport-m01.json',reportData());return;case'copy':try{await navigator.clipboard.writeText(reportText());notify('Skopiowano raport.')}catch{let t=document.createElement('textarea');t.value=reportText();document.body.appendChild(t);t.select();let ok=document.execCommand('copy');t.remove();notify(ok?'Skopiowano raport.':'Nie udało się skopiować. Pobierz JSON.')}return;case'import':document.querySelector('#file').click();return;case'oldReport':download('raport-'+id+'.json',archive()[Number(id)]);return;
- case'legacy':download('kopia-03.json',JSON.parse(localStorage.getItem(KEY+'-v03')));return;
- case'raw':{
- const url=URL.createObjectURL(new Blob([original],{type:'application/json'}));
- const link=document.createElement('a');link.href=url;link.download='chroniony.json';link.click();
- setTimeout(()=>URL.revokeObjectURL(url),2000);return;
- }
- case'restore':{
-   const next=validate(JSON.parse(localStorage.getItem(BACKUP)));
-   if(confirm('Przywrócić poprzedni zapis? Bieżący trafi do kopii.'))replaceState(next);
-   return;
- }
- case'reset':if(!confirm('Rozpocząć nową próbę? Obecny zapis trafi do kopii, a rozpoczęta próba do historii.'))return;replaceState(fresh());return;default:return}
+ if((s.generation===14||s.closing)&&!confirm('Czy wykonałeś ostatnią produkcję, końcową zieleń, zaznaczyłeś wszystkie spełnione cele i podliczyłeś PZ?'))return;endGeneration(s);summaryMode=null;if(s.pending)tab='mission';else tab='report';break;case'export':download('great-expedition-zapis-m01.json',s);return;case'report':download('great-expedition-raport-m01.json',reportData());return;case'copy':try{await navigator.clipboard.writeText(reportText());notify('Skopiowano raport.')}catch{let t=document.createElement('textarea');t.value=reportText();document.body.appendChild(t);t.select();let ok=document.execCommand('copy');t.remove();notify(ok?'Skopiowano raport.':'Nie udało się skopiować. Pobierz JSON.')}return;case'import':document.querySelector('#file').click();return;case'oldReport':download('raport-'+id+'.json',oldArchive()[Number(id)]);return;
+ case'raw':downloadRaw(id);return;
+ case'reset':if(confirm('Przerwać bieżącą próbę? Jej raport pozostanie w tej kampanii. Zachowasz trudność i technologie.'))restartAttempt();return;
+ default:return}
  commit();
  if(['start','advance','choose','resolve','end'].includes(a))document.querySelector('#nav').scrollIntoView();
  }catch(err){notify(err.message);render()}});
 document.addEventListener('input',e=>{let el=e.target,s=state;if(el.id==='difficulty'&&s.phase==='setup'&&spent(s)===0){s.difficulty=el.value;commit();return}if(s.phase!=='playing')return;if(el.dataset.goal!==undefined){s.goals[Number(el.dataset.goal)]=el.checked;updateEval()}else if(el.id==='corp-done'){s.corporateDone=el.checked;updateEval()}else if(el.id==='wt'){s.wt=el.value}else if(el.id==='score'){s.score=el.validity.valid?el.value:'';updateEval();if(!el.validity.valid)document.querySelector('#score-hint').textContent='Wpisz nieujemną liczbę całkowitą PZ.';document.querySelector('#stats .stat:last-child small:last-child').textContent=s.score===''?'Wynik do wpisania na koniec':s.score+' PZ'}else if(el.id==='terraform')s.terraform=el.value;else if(['notes','ux','kit'].includes(el.id))s[el.id]=el.value;else if(el.dataset.eventNote!==undefined)s.history[Number(el.dataset.eventNote)].note=el.value;else return;save()});
-document.querySelector('#file').addEventListener('change',async e=>{try{let f=e.target.files[0];if(!f)return;let imported=validate(JSON.parse(await f.text()));if(confirm('Zastąpić bieżący stan zaimportowanym zapisem?')){replaceState(imported);notify('Zaimportowano zapis.')}}catch(err){notify('Import: '+err.message)}finally{e.target.value=''}});render();
+document.querySelector('#file').addEventListener('change',async e=>{try{let f=e.target.files[0];if(!f)return;const raw=await f.text();if(confirm('Otworzyć zapis jako osobną kampanię? Dotychczasowe dane pozostaną bez zmian.'))notify(importSave(raw)?'Zaimportowano zapis.':'Ta próba jest już w bibliotece. Zachowano lokalną wersję.')}catch(err){notify('Import: '+err.message)}finally{e.target.value=''}});render();
 </script><script>
 (()=>{
   const status=document.getElementById('pwa-status'), button=document.getElementById('pwa-install');
