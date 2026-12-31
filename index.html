@@ -179,6 +179,7 @@ header[hidden]~.pwa-info #save-status,header:not([hidden])+#campaign-nav[hidden]
 .corp-stat small{font-weight:400;font-size:.7em}
 .corp-effect{border-top:1px solid #786447;padding:10px 0 4px}
 .corp-note{display:block;font-size:.78em;line-height:1.4;margin-top:8px}
+.mission-disclosure{margin:9px 0;padding:8px 11px;border:1px solid var(--border);border-radius:8px}.mission-disclosure>summary{cursor:pointer;font-weight:650}.mission-disclosure[open]>summary{margin-bottom:8px}
 </style></head><body><main>
 <header>
  <div><div class="eyebrow">Great Expedition · Companion</div><h1 id="mission-heading">01 · Pierwszy krok</h1></div>
@@ -311,6 +312,9 @@ let state=fresh(),tab='mission',original=null,blocked=false;
 let summaryMode=null;
 // Disclosure state is local to this view, never part of a game save.
 const openTech=new Set();
+const openMissionCards=new Set();
+function missionDisclosure(id,title,body){return `<details class="mission-disclosure" data-disclosure="${id}" ${openMissionCards.has(id)?'open':''}><summary>${title}</summary>${body}</details>`}
+document.addEventListener('toggle',e=>{const el=e.target;if(el?.dataset?.disclosure){if(el.open)openMissionCards.add(el.dataset.disclosure);else openMissionCards.delete(el.dataset.disclosure)}},true);
 function status(text){document.querySelector('#save-status').textContent=text}
 // The old slot, backup and unassigned archive remain read-only.
 const STORE=KEY+'-campaigns-v2', COPY=KEY+'-pre-campaign', COPY02=KEY+'-pre-m02';
@@ -346,7 +350,7 @@ function writeLibrary(next,index){
  original=text;campaigns=next;selected=index;dirty=false;
 }
 function loadSelected(){
- openTech.clear();
+ openTech.clear();openMissionCards.clear();
  state=validate(clone(campaigns[selected].game));
  tab=state.closing||state.phase==='finished'?'report':'mission';
  summaryMode=null;
@@ -799,12 +803,12 @@ function renderGame(){
      ${!finished&&!final?btn('advance','Następne pokolenie','',false,'primary'):''}
      ${btn('tab',finished?'Zobacz raport':final?'Rozlicz misję':'Sprawdź cele','report',false,final?'primary':'')}
    </div>`:''}
-   <div class="outcome">${outcome(s)}</div>${missionGoals(s)}${corporateGoal(s)}${pointsGoal(s)}${medalGuide()}
-   <details><summary>Historia wydarzeń · ${s.history.length}</summary>
+   <div class="outcome">${outcome(s)}</div>${missionDisclosure('goals','Cele misji i warunki dodatkowe',missionGoals(s)+corporateGoal(s)+pointsGoal(s))}${missionDisclosure('medals','Warunki medali',medalGuide(s))}
+   <details class="mission-disclosure" data-disclosure="events" ${openMissionCards.has('events')?'open':''}><summary>Historia wydarzeń · ${s.history.length}</summary>
      ${s.history.map((h,i)=>h.active?`<p>Pok. ${h.gen} · ${esc(mapE[h.id].name)} · aktywne</p>`:entry(h,i)).join('')||'Brak rozpatrzonych wydarzeń.'}
    </details>
-   <details><summary>Aktywne technologie · ${s.active.length}</summary>${s.active.map(id=>`<p><b>${esc(mapT[id].name)}</b> · ${tmEffect(currentLevel(s,id).effect)}</p>`).join('')||'Brak aktywnych premii.'}</details>
-   <details><summary>Zasady wydarzeń</summary>15 kart · 8 incydentów, 5 kryzysów, 2 katastrofy. Pierwsze losowanie bez katastrof. Efekty się kumulują. Straty ogranicz do zapasów po redukcjach. W dylemacie wybierz opcję możliwą do pełnego opłacenia, a jeśli żadna nie jest dostępna, strać do wysokości kosztu czysto finansowego. Efekty do działania zakończ ręcznie. Efekty badań i pokolenia wygasną najpóźniej przy przejściu dalej.</details>
+   <details class="mission-disclosure" data-disclosure="tech" ${openMissionCards.has('tech')?'open':''}><summary>Aktywne technologie · ${s.active.length}</summary>${s.active.map(id=>`<p><b>${esc(mapT[id].name)}</b> · ${tmEffect(currentLevel(s,id).effect)}</p>`).join('')||'Brak aktywnych premii.'}</details>
+   <details class="mission-disclosure" data-disclosure="rules" ${openMissionCards.has('rules')?'open':''}><summary>Zasady wydarzeń</summary>15 kart · 8 incydentów, 5 kryzysów, 2 katastrofy. Pierwsze losowanie bez katastrof. Efekty się kumulują. Straty ogranicz do zapasów po redukcjach. W dylemacie wybierz opcję możliwą do pełnego opłacenia, a jeśli żadna nie jest dostępna, strać do wysokości kosztu czysto finansowego. Efekty do działania zakończ ręcznie. Efekty badań i pokolenia wygasną najpóźniej przy przejściu dalej.</details>
    </div>`
 }
 function missing(s){
