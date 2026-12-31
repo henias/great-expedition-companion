@@ -649,7 +649,7 @@ function tmIcon(id,production=false){
  return production&&atlasIcons.production?'<span class="tm-production" aria-hidden="true"><img class="tm-production-frame" alt="" src="data:image/png;base64,'+atlasIcons.production+'">'+img+'</span>':img;
 }
 function tmLine(ids,value,caption,fallback,production=false){
- if(!atlasReady())return esc(fallback||[value,caption].filter(Boolean).join(' '));
+ if(!atlasReady())return '<span class="tm-line">'+esc(fallback||[value,caption].filter(Boolean).join(' '))+'</span>';
  return '<span class="tm-line"><span class="tm-expression">'+ids.map(id=>tmIcon(id,production)).join('')+(value?'<b>'+esc(value)+'</b>':'')+'</span>'+(caption?'<span class="tm-caption">'+esc(caption)+'</span>':'')+'</span>';
 }
 function goalView(s,g,i){
