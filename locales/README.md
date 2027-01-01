@@ -20,3 +20,7 @@
 ## Release 0.7.1
 
 PL/EN; 5 missions, 10 branches/50 levels, 30 events. English terminology uses VP, TR and RP. Tested in isolated JS with a mock DOM and the actual icon atlas: 88 rendered screens, 10 scheduled events, all 5 missions through gold, all event descriptions and technology levels, translated text report, unchanged canonical game state and JSON report, preserved notes and select values, and simulated third language registration/fallback. Real mobile/browser UI still needs manual verification; no gameplay or balance changes.
+
+## Release 0.7.2
+
+French (`fr.js`) and German (`de.js`) are now registered alongside Polish and English. Each new pack covers 371 messages, 80 patterns and the 267 catalogue text fields. Both scripts are cached offline. Tests verified numeric parity with English, 600 rendered views and 100 language switches across five missions with unchanged state and reports. Native-speaker review and actual device verification remain pending.
