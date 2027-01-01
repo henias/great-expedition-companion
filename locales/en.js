@@ -375,8 +375,8 @@ GEC_I18N.register('en', {
     "Wydarzenia przed badaniami": "Events before research",
     "Zdarzenia przed startem.": "Events cannot occur before the mission starts.",
     "Inspiracje i podziękowania": "Inspiration and acknowledgements",
-    "Zainspirowani grą Terraformacja Marsa (FryxGames) oraz kampanią Expédition Solo autorstwa Sylvaina (sylweb / SoloGames). Dziękujemy twórcom za inspirację!": "Inspired by Terraforming Mars (FryxGames) and the Expédition Solo campaign by Sylvain (sylweb / SoloGames). Thank you to the creators for inspiring us!",
-    "Great Expedition Campaign to niezależny, nieoficjalny i niekomercyjny projekt fanowski. Podziękowania nie oznaczają współpracy ani oficjalnej akceptacji projektu.": "Great Expedition Campaign is an independent, unofficial, non-commercial fan project. These acknowledgements do not imply collaboration or official endorsement."
+    "Great Expedition Campaign to niezależny, nieoficjalny i niekomercyjny projekt fanowski. Podziękowania nie oznaczają współpracy ani oficjalnej akceptacji projektu.": "Great Expedition Campaign is an independent, unofficial, non-commercial fan project. These acknowledgements do not imply collaboration or official endorsement.",
+    "Zainspirowani grą Terraformacja Marsa (FryxGames) oraz kampanią Expédition Solo, stworzoną wspólnie przez Thibaulta (Session Solo) i Sylvaina (SoloGames). Dziękujemy twórcom za inspirację!": "Inspired by Terraforming Mars (FryxGames) and the Expédition Solo campaign co-created by Thibault (Session Solo) and Sylvain (SoloGames). Thank you to the creators for inspiring us!"
   },
   "patterns": [
     [
